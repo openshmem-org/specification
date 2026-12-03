@@ -668,10 +668,20 @@ standard \ac{AMO} types in Table~\ref{stdamotypes}.
 \section{Version 1.7}
 \label{changelog:v1.7}
 Major changes in \openshmem[1.7] include the addition of nonblocking
-collective operations.
+collective operations, a formal API-level memory model, and clarifications to
+memory-access ordering and completion semantics.
 
 The following list describes the specific changes in \openshmem[1.7]:
 \begin{enumerate}
+%
+\item Added a formal API-level memory model defining operation events,
+    observable accesses, and the ordering relations guaranteed by
+    \openshmem. Clarified the memory-access ordering and completion semantics
+    of \openshmem operations, notably \FUNC{shmem\_fence}, \FUNC{shmem\_quiet}, and
+    \FUNC{shmem\_barrier\_all}, and updated the description of the
+    \CONST{SHMEM\_CTX\_NOSTORE} context option.
+\ChangelogRef{subsec:api_mem_model, subsec:shmem_fence, subsec:shmem_quiet,
+    subsec:shmem_barrier_all, subsec:shmem_ctx_create, subsec:library_constants}%
 %
 \item Added nonblocking variants of the alltoall and broadcast collective
     operations, \FUNC{shmem\_alltoall\_nb} and \FUNC{shmem\_broadcast\_nb}.
